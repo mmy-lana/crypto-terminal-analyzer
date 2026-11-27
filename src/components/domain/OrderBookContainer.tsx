@@ -117,7 +117,7 @@ export const OrderBookContainer: React.FC<OrderBookContainerProps> = ({ symbol, 
       </div>
 
       <div className="shrink-0 border-t border-[#262c36] px-2 py-1 text-[9px] tabular-nums text-neutral-600">
-        Bid depth {formatQuantity(bidDepth)} · Ask depth {formatQuantity(askDepth)} · Simulated synthetic feed
+        Bid depth {formatQuantity(bidDepth)} · Ask depth {formatQuantity(askDepth)} · Simulated synthetic feed · Educational only — not financial advice
       </div>
     </div>
   );

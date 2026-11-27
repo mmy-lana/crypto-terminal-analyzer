@@ -237,7 +237,7 @@ const HoldingRow: React.FC<HoldingRowProps> = ({
         <span className={`text-[11px] tabular-nums ${isProfit ? 'text-emerald-500' : 'text-rose-500'}`}>
           {formatSignedCurrency(holding.unrealizedPnL)}
         </span>
-        <span className={`ml-1 text-[9px] tabular-nums ${isProfit ? 'text-emerald-500/70' : 'text-rose-500/70'}`}>
+        <span className={`ml-1 text-[9px] tabular-nums ${isProfit ? 'text-emerald-500' : 'text-rose-500'}`}>
           {isFlat ? '--' : formatPercent(holding.unrealizedPnLPercent, 2)}
         </span>
       </TabularCell>

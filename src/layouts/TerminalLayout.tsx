@@ -413,7 +413,13 @@ export const TerminalLayout: React.FC<TerminalLayoutProps> = ({
                 <>
                   {assetStrip}
                   {watchlistPanel}
-                  <div className="h-[420px] shrink-0">{bookPanel}</div>
+                  {/* Bottom clearance equal to the fixed dock height so the
+                      depth footer at the very bottom of the book panel can
+                      scroll clear of the dock overlaying the page. The floor
+                      is min-h, not h: the panel sizes to its content, and a
+                      fixed-height box would let the panel overflow it and
+                      leave this clearance above the real panel bottom. */}
+                  <div className="mb-[calc(52px_+_env(safe-area-inset-bottom,0px))] min-h-[420px] shrink-0">{bookPanel}</div>
                 </>
               ) : null}
               {activeTab === 'TRADE' ? (

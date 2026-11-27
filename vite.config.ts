@@ -5,7 +5,9 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'dist',
-    sourcemap: true,
+    // SEC-001: production source maps are intentionally not emitted (policy:
+    // drop). The repo is public MIT and no error-reporting pipeline consumes
+    // maps, so shipping them only adds ~1.5 MB to the deploy.
   },
   test: {
     // jsdom by default so component tests render real DOM. Pure-logic suites

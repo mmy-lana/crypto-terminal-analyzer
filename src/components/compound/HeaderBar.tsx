@@ -80,7 +80,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               the explicit size restore the span's box exactly, so the badge
               still measures the same to the pixel. */}
           <h1 className="m-0 shrink-0 bg-amber-500 px-1.5 py-0.5 text-[11px] font-bold tracking-[0.18em] text-black">
-            BLOOMBERG // CRYPTO<span className="sr-only"> — paper trading terminal</span>
+            TERMINAL // CRYPTO<span className="sr-only"> — paper trading terminal</span>
           </h1>
           <span className="hidden shrink-0 items-center gap-1.5 text-[10px] text-neutral-500 sm:flex">
             <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-emerald-500" aria-hidden="true" />

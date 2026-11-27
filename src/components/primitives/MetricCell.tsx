@@ -37,8 +37,11 @@ const TONE_LABEL: Record<MetricTone, string> = {
   neutral: 'text-neutral-500',
   amber: 'text-amber-500/80',
   cyan: 'text-cyan-500/80',
-  emerald: 'text-emerald-500/80',
-  rose: 'text-rose-500/80',
+  // A11Y-001: the /80 alpha mute dropped these 9 px financial labels to
+  // 3.55–4.26:1 on the panel surfaces — full-strength tone colours clear
+  // 4.5:1 everywhere and keep the label/value hue pairing.
+  emerald: 'text-emerald-500',
+  rose: 'text-rose-500',
   muted: 'text-neutral-600',
 };
 

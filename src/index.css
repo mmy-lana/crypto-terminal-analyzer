@@ -16,6 +16,18 @@
   --color-terminal-emerald: #10b981;
   --color-terminal-rose: #f43f5e;
 
+  /* A11Y-001 — WCAG 2.2 AA (SC 1.4.3) contrast for muted micro-text.
+     The stock neutral grays rendered far below 4.5:1 on the panel surfaces
+     above (neutral-600 #525252 → 2.18–2.52:1, neutral-500 #737373 →
+     3.6–3.86:1 on #0a0b0d..#181c24). Every `text-neutral-400/500/600`
+     micro-label (9–11 px) resolves through these tokens, so they are lifted
+     here in one place: each value is ≥4.5:1 even against the lightest
+     surface in the palette (#262c36 → 6.47 / 5.50 / 4.63:1) and ≥5.3:1 on
+     the panel backgrounds themselves. */
+  --color-neutral-400: #b0b0b0;
+  --color-neutral-500: #a3a3a3;
+  --color-neutral-600: #949494;
+
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 

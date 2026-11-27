@@ -134,7 +134,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({ className 
               type="button"
               onClick={() => setSideFilter(filter)}
               aria-pressed={sideFilter === filter}
-              className={`min-h-[32px] border px-2 text-[10px] font-bold tracking-[0.1em] transition-colors ${
+              className={`min-h-[44px] border px-2 text-[10px] font-bold tracking-[0.1em] transition-colors ${
                 sideFilter === filter
                   ? 'border-amber-500/60 bg-[#181c24] text-amber-500'
                   : 'border-[#262c36] text-neutral-500 hover:text-neutral-300'
@@ -145,7 +145,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({ className 
           ))}
         </div>
 
-        <label className="flex min-h-[32px] items-center gap-1 border border-[#262c36] bg-[#0a0b0d] px-1 focus-within:border-amber-500 focus-within:ring-1 focus-within:ring-amber-500/40">
+        <label className="flex min-h-[44px] items-center gap-1 border border-[#262c36] bg-[#0a0b0d] px-1 focus-within:border-amber-500 focus-within:ring-1 focus-within:ring-amber-500/40">
           <span className="text-[9px] uppercase tracking-[0.12em] text-neutral-600">Sym</span>
           <select
             name="ledger-symbol-filter"
@@ -155,7 +155,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({ className 
             // label the operator reads is the label they hear.
             aria-label="Sym — filter ledger by symbol"
             autoComplete="off"
-            className="min-h-[30px] bg-transparent font-mono text-[11px] text-neutral-200 outline-none"
+            className="min-h-[44px] bg-transparent font-mono text-[11px] text-neutral-200 outline-none"
           >
             {symbols.map((symbol) => (
               <option key={symbol} value={symbol} className="bg-[#12151a]">
@@ -167,7 +167,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({ className 
 
         <ActionButton
           variant="ghost"
-          className="!min-h-[32px] !px-2 !text-[10px]"
+          className="!min-h-[44px] !px-2 !text-[10px]"
           onClick={() => setSortOrder((prev) => (prev === 'newest' ? 'oldest' : 'newest'))}
           // The name quotes the visible text verbatim and then says what the
           // press will do — a name that contradicts the label is a trap.
@@ -182,7 +182,7 @@ export const TransactionLedger: React.FC<TransactionLedgerProps> = ({ className 
 
         <ActionButton
           variant="terminal"
-          className="!min-h-[32px] !px-2 !text-[10px]"
+          className="!min-h-[44px] !px-2 !text-[10px]"
           onClick={handleExport}
           // Never disabled: an empty ledger is a state to report, not a reason
           // to remove the control, which would make the status line dead UI.

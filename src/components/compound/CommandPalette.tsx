@@ -312,7 +312,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
               placeholder="BUY BTC 0.5…"
               aria-describedby={feedbackId}
               aria-invalid={preview !== null && preview.kind === 'INVALID' ? true : undefined}
-              className="min-h-[48px] w-full bg-transparent px-1 font-mono text-sm text-neutral-100 outline-none placeholder:text-neutral-700"
+              className="min-h-[48px] w-full bg-transparent px-1 font-mono text-sm text-neutral-100 outline-none placeholder:text-neutral-500"
             />
           </div>
 

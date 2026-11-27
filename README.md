@@ -1,6 +1,6 @@
 # crypto-terminal-analyzer
 
-A modernized Bloomberg-style financial terminal for cryptocurrency portfolio analysis and real-time paper trading execution. Built with React, Tailwind CSS, TypeScript, and Vite.
+A modernized, Bloomberg-inspired financial terminal for cryptocurrency portfolio analysis and paper trading execution against a simulated random-walk market. Built with React, Tailwind CSS, TypeScript, and Vite.
 
 Live Demo: https://crypto-terminal-analyzer.vercel.app  
 Repository: https://github.com/mmy-lana/crypto-terminal-analyzer
@@ -9,7 +9,9 @@ Repository: https://github.com/mmy-lana/crypto-terminal-analyzer
 
 ## Overview
 
-`crypto-terminal-analyzer` delivers high-density financial analytics and simulated order execution without the cognitive overload of legacy terminals. Engineered to Tier-1 institutional standards, it combines real-time streaming market data, synthetic L2 order book depth, automated escrow margin management, and mathematical risk attribution into a unified, responsive interface.
+`crypto-terminal-analyzer` delivers high-density financial analytics and simulated order execution without the cognitive overload of legacy terminals. It combines a simulated random-walk market feed (the app makes zero network calls — the simulation *is* the exchange), synthetic L2 order book depth, automated escrow margin management, and mathematical risk attribution into a unified, responsive interface.
+
+> **Disclaimer:** Simulated data. Educational only — not financial advice.
 
 ---
 
@@ -22,7 +24,7 @@ Repository: https://github.com/mmy-lana/crypto-terminal-analyzer
 * Safe full liquidation preset (`100%`) with precision alignment to prevent false insufficient balance rejections.
 
 ### 2. Quantitative Portfolio Analytics
-* Real-time mark-to-market portfolio revaluation against streaming tick prices.
+* Real-time mark-to-market portfolio revaluation against the simulated tick stream.
 * Mathematical risk metrics derived by replaying settled execution ledgers:
   * Annualized Sharpe Ratio (365-day calendar basis with float residue variance gating).
   * Peak-to-Trough Maximum Drawdown curve.
@@ -36,8 +38,8 @@ Repository: https://github.com/mmy-lana/crypto-terminal-analyzer
 * Full keyboard workstation navigation (`1-4`, `B`, `S`, `/`, `ESC`).
 * Educational `InfoTip` popovers and a dedicated Beginner Guide modal explaining financial indicators to non-traders.
 * CRT aesthetic toggle (scanlines, vignette, phosphor sweep) for classic terminal atmosphere or clean modern readability.
-* Strict mobile-first responsiveness (360px, 390px, 430px, 768px, 1024px+) with sticky table freeze panes and 44x44px touch targets.
-* OWASP-compliant CSV ledger export with automatic formula injection (`=`, `+`, `-`, `@`) neutralization.
+* Strict mobile-first responsiveness (360px, 390px, 430px, 768px, 1024px+) with sticky table freeze panes and honest, measured touch targets: primary controls are ≥44 px high (order presets 61–89×44 px, ledger filter chips 39×44 px); dense data rows remain 32 px high by design (e.g. watchlist rows 238×32 px).
+* CSV ledger export with formula-injection neutralization following OWASP CSV-injection guidance (prefix-escaping of `=`, `+`, `-`, `@`, tab and carriage-return triggers) — one well-tested control, not a blanket OWASP compliance claim.
 
 ---
 
@@ -58,8 +60,8 @@ Repository: https://github.com/mmy-lana/crypto-terminal-analyzer
 
 ## Technical Stack
 
-* Runtime & Framework: React (Latest), TypeScript (Latest)
-* Build & Tooling: Vite (Latest)
+* Runtime & Framework: React 19, TypeScript 7
+* Build & Tooling: Vite 8
 * Styling & Tokens: Tailwind CSS (v4) with CSS `@theme` architecture
 * Storage & Persistence: Reactive `localStorage` pipeline with strict schema migration and quota recovery
 * Testing & QA: Vitest, React Testing Library, JSDOM
@@ -88,7 +90,7 @@ src/
 ## Getting Started
 
 ### Prerequisites
-* Node.js (v20+ recommended)
+* Node.js `^22.12.0 || ^24.0.0 || >=26.0.0` (22.12+, 24.x, or 26+ — enforced via the `engines` field in `package.json`; older Node 20.x cannot run the Vite 8 / TypeScript 7 toolchain)
 * pnpm (`corepack enable && corepack prepare pnpm@latest --activate`)
 
 ### Installation
@@ -125,7 +127,7 @@ pnpm run build
 ## Verification & Hardening Standards
 
 The codebase has undergone defensive auditing and passes tests covering:
-* 100% WCAG 2.1 touch target compliance (minimum 44x44px clickable bounds).
+* Honest, measured touch-target sizing (Playwright measurements): order presets 61–89×44 px, ledger filter chips 39×44 px, dense watchlist rows 238×32 px. Every interactive control meets WCAG 2.2 SC 2.5.8 (Target Size Minimum, 24 px); the 44×44 px figure (WCAG 2.1 SC 2.5.5, Target Size (Enhanced), AAA) applies to primary controls only — dense data rows are 32 px high by design.
 * Memory leak prevention and `ResizeObserver` lifecycle disposers on Canvas depth graphs.
 * Division-by-zero resilience across all financial equations.
 * Concurrent React state updater purity with zero asynchronous side-effects during render.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crypto-terminal-analyzer.vercel.app/sitemap.xml

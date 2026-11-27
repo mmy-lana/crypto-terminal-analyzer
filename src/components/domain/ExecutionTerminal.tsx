@@ -476,7 +476,7 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
             type="button"
             onClick={() => applyPreset(percent)}
             disabled={availableForSide <= 0 || isSubmitting}
-            className="min-h-[32px] flex-1 border border-[#262c36] bg-[#181c24] text-[10px] tabular-nums text-neutral-400 transition-colors hover:border-amber-500/50 hover:text-amber-500 disabled:opacity-40"
+            className="min-h-[44px] flex-1 border border-[#262c36] bg-[#181c24] text-[10px] tabular-nums text-neutral-400 transition-colors hover:border-amber-500/50 hover:text-amber-500 disabled:opacity-40"
           >
             {percent}%
           </button>
@@ -559,7 +559,7 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
                   onClick={() => void handleCancel(order)}
                   disabled={isSubmitting}
                   aria-label={`Cancel ${order.side} order for ${order.amount} ${order.symbol}`}
-                  className="min-h-[32px] shrink-0 border border-rose-500/40 px-1.5 text-[10px] font-bold text-rose-500 transition-colors hover:bg-rose-500/15 disabled:opacity-40"
+                  className="min-h-[44px] shrink-0 border border-rose-500/40 px-1.5 text-[10px] font-bold text-rose-500 transition-colors hover:bg-rose-500/15 disabled:opacity-40"
                 >
                   X
                 </button>

@@ -175,6 +175,12 @@ export const BeginnerGuideModal: React.FC<BeginnerGuideModalProps> = ({ open, on
         </ol>
 
         <div className="shrink-0 border-t border-[#262c36] p-2">
+          {/* DOC-003: the guide teaches risk metrics ("good", "solid edge") to
+              non-traders, so the educational/simulated-data disclaimer lives
+              where the reader finishes the walkthrough. */}
+          <p className="px-1 pb-1.5 text-center text-[9px] text-neutral-500">
+            Simulated data. Educational only — not financial advice.
+          </p>
           <button
             type="button"
             onClick={onClose}

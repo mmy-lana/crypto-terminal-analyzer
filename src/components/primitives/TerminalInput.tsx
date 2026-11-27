@@ -51,7 +51,10 @@ const STEP_KEYS: Record<string, 'increment' | 'decrement'> = {
  *
  * Both stepper buttons are full 44x44px touch targets, and ArrowUp/ArrowDown
  * mirror the steppers so
- * a keyboard operator never has to reach for the mouse. The hint and the
+ * a keyboard operator never has to reach for the mouse. The text field keeps
+ * an 8ch floor and the stepper pair wraps beneath it whenever the row is too
+ * narrow to hold both — at phone and tablet widths the value entry stays wide
+ * instead of collapsing to a sliver beside the buttons. The hint and the
  * error are wired to the input as descriptions rather than left as loose text,
  * so focusing the field reads both back — and the error branch keeps its own
  * focus treatment, because a red border alone is not a focus indicator.
@@ -105,14 +108,17 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
           {label}
         </label>
         {hint ? (
-          <span id={hintId} className="truncate text-[9px] text-neutral-500">
+          // The hint may carry a balance figure ("Available 100000.00 cash"),
+          // so it wraps instead of truncating: a numeric value must never be
+          // cut to an ellipsis. It grows into the free space and right-aligns.
+          <span id={hintId} className="flex-1 text-right text-[9px] text-neutral-500">
             {hint}
           </span>
         ) : null}
       </div>
 
       <div
-        className={`flex items-stretch border bg-[#0a0b0d] ${
+        className={`flex flex-wrap items-stretch border bg-[#0a0b0d] ${
           // The invalid branch needs its own focus state: a red border alone
           // leaves a focused invalid field with no visible focus at all.
           error
@@ -135,7 +141,7 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
           disabled={disabled}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-mono text-sm text-neutral-100 outline-none tabular-nums disabled:opacity-50"
+          className="min-h-[44px] min-w-[8ch] flex-1 bg-transparent px-2.5 py-2 font-mono text-sm text-neutral-100 outline-none tabular-nums disabled:opacity-50"
         />
 
         {unit ? (

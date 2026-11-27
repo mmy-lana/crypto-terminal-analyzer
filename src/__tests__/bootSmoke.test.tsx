@@ -46,7 +46,7 @@ describe('boot smoke test', () => {
   it('mounts the desktop workstation with no errors or React warnings', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/BLOOMBERG/);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/TERMINAL \/\/ CRYPTO/);
     // Every desktop panel is present at 1440px.
     expect(screen.getByRole('table', { name: 'Watchlist' })).toBeInTheDocument();
 

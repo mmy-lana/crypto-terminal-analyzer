@@ -153,7 +153,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <pre
             aria-hidden="true"
             data-incident-ref={import.meta.env.DEV ? undefined : this.state.errorRef}
-            className="scrollbar-thin min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words p-2 text-[10px] leading-relaxed text-rose-500/90"
+            className="scrollbar-thin min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words p-2 text-[10px] leading-relaxed text-rose-500"
           >
             {import.meta.env.DEV
               ? `${error.stack ?? `${error.name}: ${error.message}`}${
