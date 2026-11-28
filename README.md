@@ -73,7 +73,7 @@ Repository: https://github.com/mmy-lana/crypto-terminal-analyzer
 
 ```text
 src/
-├── __tests__/           # End-to-end audit suites (accessibility, layout, trade flow, budget)
+├── __tests__/           # Whole-app audit suites, run under Vitest + jsdom (accessibility, layout, trade flow, render budget)
 ├── components/
 │   ├── primitives/      # Atomic UI units (ActionButton, TerminalInput, MetricCell, InfoTip)
 │   ├── compound/        # Compound widgets (OrderBookWidget, DepthVisualizer, CommandPalette)
@@ -127,7 +127,7 @@ pnpm run build
 ## Verification & Hardening Standards
 
 The codebase has undergone defensive auditing and passes tests covering:
-* Honest, measured touch-target sizing (Playwright measurements): order presets 61–89×44 px, ledger filter chips 39×44 px, dense watchlist rows 238×32 px. Every interactive control meets WCAG 2.2 SC 2.5.8 (Target Size Minimum, 24 px); the 44×44 px figure (WCAG 2.1 SC 2.5.5, Target Size (Enhanced), AAA) applies to primary controls only — dense data rows are 32 px high by design.
+* Honest, measured touch-target sizing (measured in-browser): order presets 61–89×44 px, ledger filter chips 39×44 px, dense watchlist rows 238×32 px. Every interactive control meets WCAG 2.2 SC 2.5.8 (Target Size Minimum, 24 px); the 44×44 px figure (WCAG 2.1 SC 2.5.5, Target Size (Enhanced), AAA) applies to primary controls only — dense data rows are 32 px high by design.
 * Memory leak prevention and `ResizeObserver` lifecycle disposers on Canvas depth graphs.
 * Division-by-zero resilience across all financial equations.
 * Concurrent React state updater purity with zero asynchronous side-effects during render.
