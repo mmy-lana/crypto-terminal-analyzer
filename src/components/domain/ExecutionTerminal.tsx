@@ -6,8 +6,10 @@ import {
   MAKER_FEE_RATE,
   SLIPPAGE_FACTOR,
   TAKER_FEE_RATE,
+  applySlippage,
   availableCash,
   estimateOrder,
+  feeRateForOrderType,
   getOpenOrders,
 } from '../../utils/engine';
 import { describeExecutionError, type RemedyContext } from '../../utils/errorCopy';
@@ -249,11 +251,24 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
   const remedyContext = useMemo<RemedyContext>(
     () => ({
       symbol,
-      cash: schema.cashBalance,
+      // The figures the engine judges the order against: unencumbered cash, and
+      // the price and commission rate for this order type.
+      cash: availableCash(schema),
       position: livePortfolio.holdings[symbol]?.amount ?? 0,
       markPrice,
+      price: orderType === 'LIMIT' && hasPrice ? limitPrice : applySlippage(markPrice, side),
+      feeRate: feeRateForOrderType(orderType),
     }),
-    [symbol, schema.cashBalance, livePortfolio.holdings, markPrice]
+    [
+      symbol,
+      schema,
+      livePortfolio.holdings,
+      markPrice,
+      orderType,
+      hasPrice,
+      limitPrice,
+      side,
+    ]
   );
 
   const handleSubmit = useCallback(

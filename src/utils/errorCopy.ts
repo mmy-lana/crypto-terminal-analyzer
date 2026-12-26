@@ -18,12 +18,19 @@ import { formatCurrency, formatQuantity } from './formatters';
 export interface RemedyContext {
   /** Instrument being traded, e.g. `BTC`. */
   symbol: string;
-  /** Free cash in the paper account. */
+  /** Unencumbered cash in the paper account: `availableCash(schema)`. */
   cash: number;
   /** Size of the position currently held in `symbol`. */
   position: number;
   /** Live mark for `symbol`; zero when no instrument is selected. */
   markPrice: number;
+  /**
+   * Price the failing order was judged at. A market buy fills at the slipped
+   * price, a limit buy at its limit price; defaults to `markPrice`.
+   */
+  price?: number;
+  /** Commission rate the failing order was judged at; defaults to the taker rate. */
+  feeRate?: number;
 }
 
 /**
@@ -36,9 +43,17 @@ export type TerminalRejectionCode = ExecutionErrorCode | 'OPERATION_PENDING' | '
 const UNKNOWN_CONTEXT: RemedyContext = { symbol: 'the asset', cash: 0, position: 0, markPrice: 0 };
 
 const ERROR_COPY: Record<TerminalRejectionCode, (context: RemedyContext) => string> = {
-  INSUFFICIENT_FUNDS: ({ cash, symbol, markPrice }) => {
-    // The largest size cash plus taker commission can actually cover.
-    const affordable = markPrice > 0 ? cash / (markPrice * (1 + TAKER_FEE_RATE)) : 0;
+  INSUFFICIENT_FUNDS: ({ cash, symbol, markPrice, price, feeRate }) => {
+    // The size the engine will actually accept: `cash` is unencumbered cash
+    // (ledger balance minus the escrow resting buy limits hold), `price` is the
+    // price the order is judged at — for a market buy that is the slipped price,
+    // not the mark — and `feeRate` is the rate for the order type. Floored to
+    // the quantity display precision: the copy must name a size that is
+    // accepted, never one that rounds up past the balance.
+    const unitPrice = price ?? markPrice;
+    const rate = feeRate ?? TAKER_FEE_RATE;
+    const raw = unitPrice > 0 ? cash / (unitPrice * (1 + rate)) : 0;
+    const affordable = Math.floor(raw * 1e8) / 1e8;
     return affordable > 0
       ? `Insufficient cash: ${formatCurrency(cash)} will not cover notional plus commission. Reduce the amount to ${formatQuantity(affordable)} ${symbol} or less.`
       : `Insufficient cash: ${formatCurrency(cash)} cannot buy any size. Sell a position or reset the paper ledger.`;
@@ -86,6 +101,8 @@ export function describeExecutionError(
     cash: context?.cash ?? UNKNOWN_CONTEXT.cash,
     position: context?.position ?? UNKNOWN_CONTEXT.position,
     markPrice: context?.markPrice ?? UNKNOWN_CONTEXT.markPrice,
+    price: context?.price,
+    feeRate: context?.feeRate,
   };
 
   return render(resolved);

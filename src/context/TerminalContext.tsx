@@ -6,6 +6,9 @@ import { useTerminalStorage } from '../hooks/useTerminalStorage';
 import { BASE_ASSETS, subscribeToMarketFeed } from '../services/marketFeed';
 import {
   ExecutionErrorCode,
+  TAKER_FEE_RATE,
+  applySlippage,
+  availableCash,
   cancelOrder,
   evaluateOpenOrders,
   executeMarketOrder,
@@ -248,9 +251,14 @@ export const TerminalProvider: React.FC<{ children: ReactNode }> = ({ children }
               // may predate a limit fill landing on the same tick.
               remedyContext: {
                 symbol: asset.symbol,
-                cash: prev.cashBalance,
+                // Judged against unencumbered cash, and at the slipped price a
+                // market order actually fills at — the same two figures
+                // `executeMarketOrder` compared.
+                cash: availableCash(prev),
                 position: prev.holdings[asset.symbol]?.amount ?? 0,
                 markPrice: asset.currentPrice,
+                price: applySlippage(asset.currentPrice, side),
+                feeRate: TAKER_FEE_RATE,
               },
             },
           };
@@ -294,9 +302,14 @@ export const TerminalProvider: React.FC<{ children: ReactNode }> = ({ children }
               // from — a resting order may have filled in between.
               remedyContext: {
                 symbol: asset.symbol,
-                cash: prev.cashBalance,
+                // Judged against unencumbered cash, and at the slipped price a
+                // market order actually fills at — the same two figures
+                // `executeMarketOrder` compared.
+                cash: availableCash(prev),
                 position: prev.holdings[asset.symbol]?.amount ?? 0,
                 markPrice: asset.currentPrice,
+                price: applySlippage(asset.currentPrice, side),
+                feeRate: TAKER_FEE_RATE,
               },
             },
           };
