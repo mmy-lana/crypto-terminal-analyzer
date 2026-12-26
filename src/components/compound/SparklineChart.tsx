@@ -112,7 +112,7 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
   if (data.length === 0) {
     return (
       <div
-        className={`flex h-8 items-center justify-center text-[9px] uppercase tracking-[0.14em] text-neutral-600 ${className}`}
+        className={`flex h-8 items-center justify-center text-xs uppercase tracking-[0.14em] text-neutral-600 ${className}`}
       >
         No history
       </div>
@@ -125,7 +125,7 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
       preserveAspectRatio="none"
       role="img"
       aria-label={accessibleName}
-      className={`h-8 w-full ${className}`}
+      className={`h-8 ${/(?:^|\s)w-/.test(className) ? '' : 'w-full'} ${className}`}
     >
       {showGrid ? (
         <g stroke="#262c36" strokeWidth={0.5} aria-hidden="true">

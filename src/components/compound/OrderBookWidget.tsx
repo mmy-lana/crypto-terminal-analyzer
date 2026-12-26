@@ -34,7 +34,7 @@ const Ladder: React.FC<LadderProps> = ({ book, depth, highlightPrice, side, maxC
   if (entries.length === 0) {
     return (
       <div
-        className={`flex h-[34px] items-center justify-center text-[10px] uppercase tracking-[0.12em] text-neutral-600 ${isBid ? '' : 'border-b border-[#262c36]'}`}
+        className={`flex h-[34px] items-center justify-center text-xs uppercase tracking-[0.12em] text-neutral-600 ${isBid ? '' : 'border-b border-[#262c36]'}`}
       >
         No {side} liquidity
       </div>
@@ -122,8 +122,8 @@ export const OrderBookWidget: React.FC<OrderBookWidgetProps> = ({
         <Ladder book={book} depth={effectiveDepth} highlightPrice={highlightPrice} side="ask" maxCumulative={maxCumulative} />
       </TabularTable>
 
-      <div className="my-1 flex shrink-0 items-center justify-between border-y border-[#262c36] bg-[#181c24] px-2 py-1 text-[11px]">
-        <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-neutral-500">Spread</span>
+      <div className="my-1 flex shrink-0 items-center justify-between border-y border-[#262c36] bg-[#181c24] px-2 py-1 text-xs">
+        <span className="text-xs font-bold uppercase tracking-[0.12em] text-neutral-500">Spread</span>
         <span className={`font-bold tabular-nums ${book.spreadPercent > 0.5 ? 'text-amber-500' : 'text-neutral-400'}`}>
           {formatCurrency(book.spread)}
         </span>

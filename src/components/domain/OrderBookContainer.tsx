@@ -73,24 +73,24 @@ export const OrderBookContainer: React.FC<OrderBookContainerProps> = ({ symbol, 
           SPRD {book.spreadPercent.toFixed(3)}%
         </TerminalBadge>
         <TerminalBadge tone="muted">{isMobile ? '5 LVL' : `${Math.min(12, book.bids.length)} LVL`}</TerminalBadge>
-        <span className="ml-auto text-[9px] tabular-nums text-neutral-600">
+        <span className="ml-auto text-xs tabular-nums text-neutral-600">
           {Math.max(0, Math.round(ageMs))}ms / {ORDER_BOOK_REFRESH_MS}ms
         </span>
       </div>
 
       <div className="grid shrink-0 grid-cols-3 gap-px border-b border-[#262c36] bg-[#262c36] text-center">
         <div className="bg-[#0a0b0d] px-1 py-1">
-          <p className="text-[9px] uppercase tracking-[0.12em] text-neutral-600">Last</p>
+          <p className="text-xs uppercase tracking-[0.12em] text-neutral-600">Last</p>
           <p className="text-[13px] font-bold tabular-nums text-amber-500">{formatCurrency(book.lastPrice)}</p>
         </div>
         <div className="bg-[#0a0b0d] px-1 py-1">
-          <p className="text-[9px] uppercase tracking-[0.12em] text-neutral-600">Best bid</p>
+          <p className="text-xs uppercase tracking-[0.12em] text-neutral-600">Best bid</p>
           <p className="text-[12px] font-bold tabular-nums text-emerald-500">
             {topBid === undefined ? '--' : formatCurrency(topBid.price)}
           </p>
         </div>
         <div className="bg-[#0a0b0d] px-1 py-1">
-          <p className="text-[9px] uppercase tracking-[0.12em] text-neutral-600">Best ask</p>
+          <p className="text-xs uppercase tracking-[0.12em] text-neutral-600">Best ask</p>
           <p className="text-[12px] font-bold tabular-nums text-rose-500">
             {topAsk === undefined ? '--' : formatCurrency(topAsk.price)}
           </p>
@@ -99,8 +99,8 @@ export const OrderBookContainer: React.FC<OrderBookContainerProps> = ({ symbol, 
 
       <div className="shrink-0 border-b border-[#262c36] px-1 py-1.5">
         <div className="flex items-center justify-between px-1 pb-0.5">
-          <span className="text-[9px] uppercase tracking-[0.12em] text-neutral-600">Cumulative depth</span>
-          <span className="text-[9px] tabular-nums text-neutral-600">
+          <span className="text-xs uppercase tracking-[0.12em] text-neutral-600">Cumulative depth</span>
+          <span className="text-xs tabular-nums text-neutral-600">
             B {imbalance.toFixed(0)}% / A {(100 - imbalance).toFixed(0)}%
           </span>
         </div>
@@ -116,7 +116,7 @@ export const OrderBookContainer: React.FC<OrderBookContainerProps> = ({ symbol, 
         />
       </div>
 
-      <div className="shrink-0 border-t border-[#262c36] px-2 py-1 text-[9px] tabular-nums text-neutral-600">
+      <div className="shrink-0 border-t border-[#262c36] px-2 py-1 text-xs tabular-nums text-neutral-600">
         Bid depth {formatQuantity(bidDepth)} · Ask depth {formatQuantity(askDepth)} · Simulated synthetic feed · Educational only — not financial advice
       </div>
     </div>

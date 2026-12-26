@@ -348,8 +348,8 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
   if (selectedAsset === null) {
     return (
       <div className={`flex h-full min-h-[160px] flex-col items-center justify-center gap-1 p-3 text-center ${className}`}>
-        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-500">No instrument</span>
-        <span className="text-[11px] text-neutral-500">Select a symbol from the watchlist to arm the ticket.</span>
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-amber-500">No instrument</span>
+        <span className="text-xs text-neutral-500">Select a symbol from the watchlist to arm the ticket.</span>
       </div>
     );
   }
@@ -376,7 +376,7 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
                 setError(null);
               }}
               aria-pressed={orderType === type}
-              className={`min-h-[44px] flex-1 text-[11px] font-bold tracking-[0.1em] transition-colors ${
+              className={`min-h-[44px] flex-1 text-xs font-bold tracking-[0.1em] transition-colors ${
                 orderType === type
                   ? 'border-b-2 border-amber-500 bg-[#181c24] text-amber-500'
                   : 'text-neutral-500 hover:text-neutral-300'
@@ -459,24 +459,24 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
           />
         ) : (
           <div className="flex flex-col justify-end pb-1">
-            <span className="text-[9px] uppercase tracking-[0.14em] text-neutral-600">Execution</span>
+            <span className="text-xs uppercase tracking-[0.14em] text-neutral-600">Execution</span>
             <span className="text-[13px] font-bold tabular-nums text-cyan-500">
               {estimate === null ? '--' : formatCurrency(estimate.executionPrice)}
             </span>
-            <span className="text-[10px] tabular-nums text-neutral-600">with slippage</span>
+            <span className="text-xs tabular-nums text-neutral-600">with slippage</span>
           </div>
         )}
       </div>
 
       <div className="flex shrink-0 items-center gap-1 px-2 pt-2">
-        <span className="text-[9px] uppercase tracking-[0.12em] text-neutral-600">Size</span>
+        <span className="text-xs uppercase tracking-[0.12em] text-neutral-600">Size</span>
         {ALLOCATION_PRESETS.map((percent) => (
           <button
             key={percent}
             type="button"
             onClick={() => applyPreset(percent)}
             disabled={availableForSide <= 0 || isSubmitting}
-            className="min-h-[44px] flex-1 border border-[#262c36] bg-[#181c24] text-[10px] tabular-nums text-neutral-400 transition-colors hover:border-amber-500/50 hover:text-amber-500 disabled:opacity-40"
+            className="min-h-[44px] flex-1 border border-[#262c36] bg-[#181c24] text-xs tabular-nums text-neutral-400 transition-colors hover:border-amber-500/50 hover:text-amber-500 disabled:opacity-40"
           >
             {percent}%
           </button>
@@ -484,7 +484,7 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
       </div>
 
       <div className="mt-2 shrink-0 border-y border-[#262c36] bg-[#0d1014] px-2 py-1.5">
-        <dl className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px]">
+        <dl className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
           <div className="flex items-center justify-between gap-1">
             <dt className="text-neutral-600">Notional</dt>
             <dd className="tabular-nums text-neutral-200">{estimate === null ? '--' : formatCurrency(estimate.totalValue)}</dd>
@@ -505,7 +505,7 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
       </div>
 
       {slippageWarning !== null ? (
-        <p className="shrink-0 px-2 pt-1.5 text-[10px] leading-snug text-amber-500/90">
+        <p className="shrink-0 px-2 pt-1.5 text-xs leading-snug text-amber-500/90">
           <span aria-hidden="true">▲ </span>
           {slippageWarning}
         </p>
@@ -514,7 +514,7 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
       {/* Field errors render inline, above; this catches the ones that belong to
           the ticket as a whole — a cancel failure, an order already in flight. */}
       {error !== null && error.field === 'order' ? (
-        <p role="alert" className="shrink-0 px-2 pt-1.5 text-[10px] leading-snug text-rose-500">
+        <p role="alert" className="shrink-0 px-2 pt-1.5 text-xs leading-snug text-rose-500">
           {error.message}
         </p>
       ) : null}
@@ -537,16 +537,16 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
 
       <div className="flex min-h-0 flex-1 flex-col border-t border-[#262c36]">
         <div className="flex h-7 shrink-0 items-center justify-between px-2">
-          <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500">Working orders</span>
+          <span className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">Working orders</span>
           <TerminalBadge tone={openOrders.length > 0 ? 'pending' : 'muted'}>{openOrders.length}</TerminalBadge>
         </div>
 
         {openOrders.length === 0 ? (
-          <p className="px-2 py-2 text-[10px] text-neutral-600">No resting orders. Limit orders appear here until filled.</p>
+          <p className="px-2 py-2 text-xs text-neutral-600">No resting orders. Limit orders appear here until filled.</p>
         ) : (
           <ul className="scrollbar-thin min-h-0 flex-1 divide-y divide-[#1b2029] overflow-y-auto">
             {openOrders.map((order) => (
-              <li key={order.id} className="flex items-center gap-2 px-2 py-1.5 text-[10px]">
+              <li key={order.id} className="flex items-center gap-2 px-2 py-1.5 text-xs">
                 <SideBadge side={order.side} />
                 <OrderTypeBadge type={order.type} />
                 <span className="min-w-0 flex-1 truncate tabular-nums text-neutral-300">
@@ -559,7 +559,7 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
                   onClick={() => void handleCancel(order)}
                   disabled={isSubmitting}
                   aria-label={`Cancel ${order.side} order for ${order.amount} ${order.symbol}`}
-                  className="min-h-[44px] shrink-0 border border-rose-500/40 px-1.5 text-[10px] font-bold text-rose-500 transition-colors hover:bg-rose-500/15 disabled:opacity-40"
+                  className="min-h-[44px] shrink-0 border border-rose-500/40 px-1.5 text-xs font-bold text-rose-500 transition-colors hover:bg-rose-500/15 disabled:opacity-40"
                 >
                   X
                 </button>
@@ -569,7 +569,7 @@ export const ExecutionTerminal: React.FC<ExecutionTerminalProps> = ({ className 
         )}
       </div>
 
-      <p className="shrink-0 border-t border-[#262c36] px-2 py-1 text-[9px] text-neutral-600">
+      <p className="shrink-0 border-t border-[#262c36] px-2 py-1 text-xs text-neutral-600">
         Day P&amp;L {formatPercent(selectedAsset.change24h, 2)} · 24h vol {formatCurrency(selectedAsset.volume24h, 0)}
       </p>
     </form>

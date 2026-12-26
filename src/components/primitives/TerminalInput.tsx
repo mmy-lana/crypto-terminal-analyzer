@@ -104,14 +104,14 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
   return (
     <div className={`flex min-w-0 flex-col gap-1 font-mono ${className}`}>
       <div className="flex items-baseline justify-between gap-2">
-        <label htmlFor={inputId} className="truncate text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-400">
+        <label htmlFor={inputId} className="truncate text-xs font-bold uppercase tracking-[0.14em] text-neutral-400">
           {label}
         </label>
         {hint ? (
           // The hint may carry a balance figure ("Available 100000.00 cash"),
           // so it wraps instead of truncating: a numeric value must never be
           // cut to an ellipsis. It grows into the free space and right-aligns.
-          <span id={hintId} className="flex-1 text-right text-[9px] text-neutral-500">
+          <span id={hintId} className="flex-1 text-right text-xs text-neutral-500">
             {hint}
           </span>
         ) : null}
@@ -145,7 +145,7 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
         />
 
         {unit ? (
-          <span aria-hidden="true" className="flex items-center px-1 text-[10px] font-bold text-neutral-500">
+          <span aria-hidden="true" className="flex items-center px-1 text-xs font-bold text-neutral-500">
             {unit}
           </span>
         ) : null}
@@ -177,7 +177,7 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
       {error ? (
         // The message is announced, not just coloured: the number input itself
         // stays empty, so nothing else would tell a screen reader why.
-        <span id={errorId} role="alert" className="text-[10px] font-bold text-rose-500">
+        <span id={errorId} role="alert" className="text-xs font-bold text-rose-500">
           {error}
         </span>
       ) : null}

@@ -134,7 +134,9 @@ describe('end-to-end trade execution', () => {
     expect(within(positions).getByText(formatQuantity(SEED_BTC + 0.5))).toBeTruthy();
     // Header and both seeded rows are all rows of that one table.
     expect(within(positions).getAllByRole('row')).toHaveLength(3);
-    expect(within(positions).getAllByRole('columnheader')).toHaveLength(8);
+    // Seven columns: the compact position table drops the allocation share so the
+    // values fit the side panel at full width (it is shown in the analytics view).
+    expect(within(positions).getAllByRole('columnheader')).toHaveLength(7);
 
     // 3. Risk metrics are recomputed. Cash spent at mark + slippage converts
     //    into position value marked at the mark, so equity falls by exactly the

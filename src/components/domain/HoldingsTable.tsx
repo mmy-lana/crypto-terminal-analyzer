@@ -13,24 +13,31 @@ export interface HoldingsTableProps {
   className?: string;
 }
 
-// Column widths, in the same order as the cells below. The sparkline column is
-// spliced in rather than appended so it sits next to the amount it summarises.
+// Column widths, in the same order as the cells below. Each numeric track's
+// minimum is the width of a realistic formatted value at 12px monospace
+// ("$123,456.78", "12,345.6789") plus the cell padding, so a value never has to
+// paint outside its track — when the panel is narrower than the table the panel
+// scrolls deliberately instead of numbers overlapping their neighbours.
 const HOLDINGS_COLUMNS = [
-  'minmax(80px, 1.2fr)', // symbol
-  'minmax(70px, 1fr)', // amount
-  'minmax(64px, 0.8fr)', // entry
-  'minmax(70px, 1fr)', // mark
-  'minmax(80px, 1fr)', // value
-  'minmax(96px, 1.1fr)', // pnl
-  'minmax(56px, 0.6fr)', // allocation
-  'minmax(64px, 0.7fr)', // action
+  'minmax(64px, 1.1fr)', // symbol
+  'minmax(92px, 1.15fr)', // amount
+  'minmax(92px, 1fr)', // entry
+  'minmax(92px, 1fr)', // mark
+  'minmax(100px, 1.1fr)', // value
+  'minmax(104px, 1.15fr)', // pnl (amount above, percentage below)
+  'minmax(52px, 0.6fr)', // action
 ];
-const SPARKLINE_COLUMN = 'minmax(56px, 0.8fr)';
+const SPARKLINE_COLUMN = 'minmax(80px, 0.9fr)';
+// Literal class (Tailwind scans source text): the table scrolls inside its panel
+// below this width instead of compressing the numeric tracks.
 
 function buildColumns(withSparkline: boolean): string {
   if (!withSparkline) return HOLDINGS_COLUMNS.join(' ');
   return [...HOLDINGS_COLUMNS.slice(0, 2), SPARKLINE_COLUMN, ...HOLDINGS_COLUMNS.slice(2)].join(' ');
 }
+
+/** Numeric cell text: never wider than its track, full value in the tooltip. */
+const NUMERIC = 'block max-w-full truncate text-xs tabular-nums';
 
 /**
  * Open position inventory.
@@ -66,8 +73,8 @@ export const HoldingsTable: React.FC<HoldingsTableProps> = ({ showSparkline = fa
       <div
         className={`flex h-full min-h-[120px] flex-col items-center justify-center gap-1 p-3 text-center ${className}`}
       >
-        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">Flat position</span>
-        <span className="max-w-[42ch] text-[11px] leading-snug text-neutral-600">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">Flat position</span>
+        <span className="max-w-[42ch] text-xs leading-snug text-neutral-600">
           No open holdings. Execute a buy from the ticket to open a position — cost basis and allocation appear here
           immediately.
         </span>
@@ -78,7 +85,7 @@ export const HoldingsTable: React.FC<HoldingsTableProps> = ({ showSparkline = fa
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
       <TabularTable label="Open positions" className="min-h-0 flex-1">
-        <TabularGrid columns={buildColumns(showSparkline)}>
+        <TabularGrid columns={buildColumns(showSparkline)} className="min-w-[600px]">
           <TabularCell header>Symbol</TabularCell>
           <TabularCell header align="right">
             Amount
@@ -95,9 +102,6 @@ export const HoldingsTable: React.FC<HoldingsTableProps> = ({ showSparkline = fa
           </TabularCell>
           <TabularCell header align="right">
             P&amp;L
-          </TabularCell>
-          <TabularCell header align="right">
-            Alloc
           </TabularCell>
           <TabularCell header align="center">
             Action
@@ -122,7 +126,7 @@ export const HoldingsTable: React.FC<HoldingsTableProps> = ({ showSparkline = fa
 
       {/* Sits outside the table: a totals strip is not a row, and a bare div
           child of role="table" is invisible to the table's own semantics. */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-1 border-t border-[#262c36] bg-[#0d1014] px-2 py-1 text-[10px]">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-1 border-t border-[#262c36] bg-[#0d1014] px-2 py-1 text-xs">
         <span className="text-neutral-600">
           {holdings.length} position{holdings.length === 1 ? '' : 's'}
         </span>
@@ -184,18 +188,19 @@ const HoldingRow: React.FC<HoldingRowProps> = ({
         }`}
       >
         <span
-          className={`block min-h-[44px] min-w-0 truncate py-1 text-[11px] font-bold leading-[1.6] ${
+          className={`block min-h-[44px] min-w-0 truncate py-1 text-xs font-bold leading-[1.6] ${
             isSelected ? 'text-cyan-500' : 'text-neutral-100'
           }`}
           translate="no"
         >
           {holding.symbol}
         </span>
-        <span className="hidden truncate text-[9px] leading-[1.6] text-neutral-600 xl:block">{holding.name}</span>
       </TabularCell>
 
       <TabularCell align="right" striped={striped} active={isSelected}>
-        <span className="text-[11px] tabular-nums text-neutral-300">{formatQuantity(holding.amount)}</span>
+        <span className={`${NUMERIC} text-neutral-300`} title={formatQuantity(holding.amount)}>
+          {formatQuantity(holding.amount, 4, 2)}
+        </span>
       </TabularCell>
 
       {showSparkline ? (
@@ -214,7 +219,7 @@ const HoldingRow: React.FC<HoldingRowProps> = ({
               className="!h-4 w-12"
               label={`${holding.symbol} 24h price trend`}
             />
-            <span className={`text-[9px] tabular-nums ${isUp ? 'text-emerald-500' : 'text-rose-500'}`}>
+            <span className={`${NUMERIC} ${isUp ? 'text-emerald-500' : 'text-rose-500'}`}>
               {formatPercent(change24h, 1)}
             </span>
           </span>
@@ -222,36 +227,41 @@ const HoldingRow: React.FC<HoldingRowProps> = ({
       ) : null}
 
       <TabularCell align="right" striped={striped} active={isSelected}>
-        <span className="text-[11px] tabular-nums text-neutral-400">{formatCurrency(holding.averageEntryPrice)}</span>
-      </TabularCell>
-
-      <TabularCell align="right" striped={striped} active={isSelected}>
-        <span className="text-[11px] tabular-nums text-cyan-500">{formatCurrency(holding.liveMarketPrice)}</span>
-      </TabularCell>
-
-      <TabularCell align="right" striped={striped} active={isSelected}>
-        <span className="text-[11px] tabular-nums text-neutral-200">{formatCurrency(holding.currentValue)}</span>
-      </TabularCell>
-
-      <TabularCell align="right" striped={striped} active={isSelected}>
-        <span className={`text-[11px] tabular-nums ${isProfit ? 'text-emerald-500' : 'text-rose-500'}`}>
-          {formatSignedCurrency(holding.unrealizedPnL)}
-        </span>
-        <span className={`ml-1 text-[9px] tabular-nums ${isProfit ? 'text-emerald-500' : 'text-rose-500'}`}>
-          {isFlat ? '--' : formatPercent(holding.unrealizedPnLPercent, 2)}
+        <span className={`${NUMERIC} text-neutral-400`} title={formatCurrency(holding.averageEntryPrice)}>
+          {formatCurrency(holding.averageEntryPrice)}
         </span>
       </TabularCell>
 
       <TabularCell align="right" striped={striped} active={isSelected}>
-        <span className="text-[11px] tabular-nums text-neutral-400">
-          {isFlat ? '--' : formatPercent(holding.allocationPercent, 1)}
+        <span className={`${NUMERIC} text-cyan-500`} title={formatCurrency(holding.liveMarketPrice)}>
+          {formatCurrency(holding.liveMarketPrice)}
+        </span>
+      </TabularCell>
+
+      <TabularCell align="right" striped={striped} active={isSelected}>
+        <span className={`${NUMERIC} text-neutral-200`} title={formatCurrency(holding.currentValue)}>
+          {formatCurrency(holding.currentValue)}
+        </span>
+      </TabularCell>
+
+      <TabularCell align="right" striped={striped} active={isSelected}>
+        <span
+          className="flex min-w-0 flex-col items-end"
+          title={`${formatSignedCurrency(holding.unrealizedPnL)} (${isFlat ? '--' : formatPercent(holding.unrealizedPnLPercent, 2)})`}
+        >
+          <span className={`${NUMERIC} ${isProfit ? 'text-emerald-500' : 'text-rose-500'}`}>
+            {formatSignedCurrency(holding.unrealizedPnL)}
+          </span>
+          <span className={`${NUMERIC} ${isProfit ? 'text-emerald-500' : 'text-rose-500'}`}>
+            {isFlat ? '--' : formatPercent(holding.unrealizedPnLPercent, 2)}
+          </span>
         </span>
       </TabularCell>
 
       <TabularCell align="center" striped={striped} active={isSelected}>
         <ActionButton
           variant="ghost"
-          className="!min-h-[44px] !min-w-[44px] !px-1 !text-[10px]"
+          className="!min-h-[44px] !min-w-[44px] !px-1 !text-xs"
           disabled={disabled || holding.amount <= 0}
           onClick={() => onSelect(holding.symbol)}
           aria-label={`Load ${holding.symbol} into the order ticket`}

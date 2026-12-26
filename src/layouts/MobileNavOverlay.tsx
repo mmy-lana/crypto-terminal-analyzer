@@ -32,11 +32,11 @@ export const MobileNavOverlay: React.FC<MobileNavOverlayProps> = ({
   const isMobile = useIsMobile();
   if (!isMobile) return null;
 
-  const items: { tab: TerminalTab; label: string; count: number }[] = [
-    { tab: 'MONITOR', label: 'MONITOR', count: 0 },
-    { tab: 'TRADE', label: 'TRADE', count: 0 },
-    { tab: 'ANALYTICS', label: 'POSITIONS', count: positionCount },
-    { tab: 'LEDGER', label: 'LOGS', count: logCount },
+  const items: { tab: TerminalTab; label: string; hint: string; count: number }[] = [
+    { tab: 'MONITOR', label: 'MONITOR', hint: 'Market watch', count: 0 },
+    { tab: 'TRADE', label: 'TRADE', hint: 'Order ticket', count: 0 },
+    { tab: 'ANALYTICS', label: 'POSITIONS', hint: 'Holdings and analytics', count: positionCount },
+    { tab: 'LEDGER', label: 'LOGS', hint: 'Transaction ledger', count: logCount },
   ];
 
   return (
@@ -56,10 +56,11 @@ export const MobileNavOverlay: React.FC<MobileNavOverlayProps> = ({
                 type="button"
                 onClick={() => onTabChange(item.tab)}
                 aria-current={isActive ? 'page' : undefined}
+                aria-label={`${item.label} — ${item.hint}${item.count > 0 ? ` (${item.count} new)` : ''}`}
                 // 52px is a deliberate overshoot of the 44px floor for a
                 // thumb-reached dock; the testid records which control it is.
                 data-testid={`tabbar-item-${item.tab}`}
-                className={`relative flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 border-t-2 px-1 text-[10px] font-bold tracking-[0.08em] transition-colors ${
+                className={`relative flex min-h-[52px] w-full flex-col items-center justify-center gap-0.5 border-t-2 px-1 text-xs font-bold tracking-[0.08em] transition-colors ${
                   isActive
                     ? 'border-amber-500 bg-[#181c24] text-amber-500'
                     : 'border-transparent text-neutral-500 active:bg-[#181c24]'
@@ -67,7 +68,7 @@ export const MobileNavOverlay: React.FC<MobileNavOverlayProps> = ({
               >
                 {item.label}
                 {item.count > 0 ? (
-                  <span className="rounded-sm bg-[#262c36] px-1 text-[9px] tabular-nums text-neutral-300">
+                  <span className="rounded-sm bg-[#262c36] px-1 text-xs tabular-nums text-neutral-300">
                     {item.count}
                   </span>
                 ) : null}

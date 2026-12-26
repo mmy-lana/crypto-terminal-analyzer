@@ -157,10 +157,10 @@ export const AnalyticsInspector: React.FC<AnalyticsInspectorProps> = ({ classNam
       </div>
 
       <section className="shrink-0 border-b border-[#262c36] px-2 py-2">
-        <h3 className="text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500">Allocation</h3>
+        <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">Allocation</h3>
 
         {!hasAllocation ? (
-          <p className="py-2 text-[10px] leading-snug text-neutral-600">
+          <p className="py-2 text-xs leading-snug text-neutral-600">
             No capital to allocate yet. The ring appears once cash or an open position exists.
           </p>
         ) : (
@@ -205,7 +205,7 @@ export const AnalyticsInspector: React.FC<AnalyticsInspectorProps> = ({ classNam
 
             <ul className="min-w-0 flex-1 space-y-1">
               {allocation.map((slice) => (
-                <li key={slice.label} className="flex items-center gap-1.5 text-[10px]">
+                <li key={slice.label} className="flex items-center gap-1.5 text-xs">
                   <span
                     aria-hidden="true"
                     className="h-2 w-2 shrink-0"
@@ -224,12 +224,12 @@ export const AnalyticsInspector: React.FC<AnalyticsInspectorProps> = ({ classNam
       </section>
 
       <section className="min-h-0 flex-1 overflow-y-auto border-b border-[#262c36]">
-        <h3 className="px-2 pt-2 text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500">
+        <h3 className="px-2 pt-2 text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">
           Return correlation · {selectedSymbol} selected
         </h3>
 
         {correlationSymbols.length < 2 ? (
-          <p className="px-2 py-2 text-[10px] leading-snug text-neutral-600">
+          <p className="px-2 py-2 text-xs leading-snug text-neutral-600">
             Correlation needs at least two instruments with price history.
           </p>
         ) : (
@@ -249,7 +249,7 @@ export const AnalyticsInspector: React.FC<AnalyticsInspectorProps> = ({ classNam
               {correlationSymbols.map((rowSymbol) => (
                 <TabularGrid key={`row-${rowSymbol}`} role="row" columns={CORRELATION_COLUMNS}>
                   <TabularCell rowHeader>
-                    <span className="text-[10px] text-neutral-300" translate="no">
+                    <span className="text-xs text-neutral-300" translate="no">
                       {rowSymbol}
                     </span>
                   </TabularCell>
@@ -264,7 +264,7 @@ export const AnalyticsInspector: React.FC<AnalyticsInspectorProps> = ({ classNam
                     return (
                       <TabularCell key={`${rowSymbol}-${columnSymbol}`} align="right">
                         <span
-                          className={`text-[10px] tabular-nums ${correlationTone(value)} ${
+                          className={`text-xs tabular-nums ${correlationTone(value)} ${
                             rowSymbol === columnSymbol ? 'opacity-40' : ''
                           }`}
                           title={`ρ(${rowSymbol}, ${columnSymbol}) = ${value.toFixed(3)}`}
@@ -277,7 +277,7 @@ export const AnalyticsInspector: React.FC<AnalyticsInspectorProps> = ({ classNam
                 </TabularGrid>
               ))}
             </TabularTable>
-            <p className="mt-1 text-[9px] leading-snug text-neutral-600">
+            <p className="mt-1 text-xs leading-snug text-neutral-600">
               Pearson ρ over the sampled 24h return series. Values near ±1 mean the two move together.
             </p>
           </div>
@@ -286,8 +286,8 @@ export const AnalyticsInspector: React.FC<AnalyticsInspectorProps> = ({ classNam
 
       <section className="shrink-0 px-2 py-2">
         <div className="flex items-center justify-between">
-          <h3 className="text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500">Drawdown</h3>
-          <span className="text-[9px] tabular-nums text-neutral-600">
+          <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">Drawdown</h3>
+          <span className="text-xs tabular-nums text-neutral-600">
             {hasHistory ? `${drawdownSeries.length} points` : 'Awaiting settlements'}
           </span>
         </div>
@@ -303,12 +303,12 @@ export const AnalyticsInspector: React.FC<AnalyticsInspectorProps> = ({ classNam
               className="mt-1 h-6"
               label="Drawdown from peak equity"
             />
-            <p className="mt-1 text-[9px] tabular-nums text-neutral-600">
+            <p className="mt-1 text-xs tabular-nums text-neutral-600">
               Worst {formatPercent(-riskMetrics.maxDrawdownPercent, 2)} below the running peak equity.
             </p>
           </>
         ) : (
-          <p className="py-1.5 text-[10px] leading-snug text-neutral-600">
+          <p className="py-1.5 text-xs leading-snug text-neutral-600">
             Execute a fill to start the equity curve. Drawdown is measured from the settlement history.
           </p>
         )}

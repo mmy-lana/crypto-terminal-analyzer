@@ -73,7 +73,7 @@ export const InfoTip: React.FC<InfoTipProps> = ({
       >
         <span
           aria-hidden="true"
-          className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-current text-[9px] font-bold leading-none"
+          className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-current text-xs font-bold leading-none"
         >
           ?
         </span>
@@ -84,7 +84,7 @@ export const InfoTip: React.FC<InfoTipProps> = ({
           ref={tooltipRef}
           id={id}
           role="tooltip"
-          className={`absolute top-full z-50 mt-1 w-56 border border-amber-500/50 bg-[#181c24] p-2 text-left font-mono text-[10px] leading-relaxed text-neutral-200 shadow-2xl ${alignmentStyles}`}
+          className={`absolute top-full z-50 mt-1 w-56 border border-amber-500/50 bg-[#181c24] p-2 text-left font-mono text-xs leading-relaxed text-neutral-200 shadow-2xl ${alignmentStyles}`}
         >
           <div className="mb-1 font-bold uppercase tracking-wider text-amber-500">{term}</div>
           <div className="text-neutral-300">{explanation}</div>

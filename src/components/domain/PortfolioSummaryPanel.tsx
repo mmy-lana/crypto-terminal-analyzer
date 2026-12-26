@@ -98,8 +98,8 @@ export const PortfolioSummaryPanel: React.FC<PortfolioSummaryPanelProps> = ({ cl
               own sub-sections. It gives the sparkline below it a navigable
               name; the metrics around it are per-tick values and stay out of
               the tree as live regions. */}
-          <h3 className="text-[9px] font-bold uppercase tracking-[0.14em] text-neutral-500">Equity path</h3>
-          <span className="text-[9px] tabular-nums text-neutral-600">
+          <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-neutral-500">Equity path</h3>
+          <span className="text-xs tabular-nums text-neutral-600">
             {reconstruction.equityCurve.length} settlement{reconstruction.equityCurve.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -183,7 +183,7 @@ export const PortfolioSummaryPanel: React.FC<PortfolioSummaryPanelProps> = ({ cl
       </div>
 
       {reconstruction.tradeCount === 0 ? (
-        <p className="min-h-0 flex-1 px-2 py-2 text-[10px] leading-snug text-neutral-600">
+        <p className="min-h-0 flex-1 px-2 py-2 text-xs leading-snug text-neutral-600">
           Risk statistics are derived by replaying the settlement ledger. Execute and close at least one round trip to
           populate Sharpe, drawdown and win rate.
         </p>

@@ -57,7 +57,7 @@ export const TerminalPanel: React.FC<TerminalPanelProps> = ({
           {/* Balanced rather than truncated: a caller title like
               "MARKET WATCH // SPOT" clips mid-word under `truncate`, while
               `text-balance` keeps the two lines even inside the h-8 header. */}
-          <h2 className={`text-balance text-[10px] font-bold uppercase leading-tight tracking-[0.12em] ${toneStyle.title}`}>
+          <h2 className={`text-balance text-xs font-bold uppercase leading-tight tracking-[0.12em] ${toneStyle.title}`}>
             {title}
           </h2>
         </div>
@@ -67,11 +67,11 @@ export const TerminalPanel: React.FC<TerminalPanelProps> = ({
             panel wider than its column. The hotkey stays `shrink-0`. */}
         <div className="flex min-w-0 items-center gap-2">
           {headerMeta ? (
-            <div className="flex min-w-0 items-center gap-1.5 text-[10px] text-neutral-400">{headerMeta}</div>
+            <div className="flex min-w-0 items-center gap-1.5 text-xs text-neutral-400">{headerMeta}</div>
           ) : null}
           {hotkey ? (
             <kbd
-              className="shrink-0 rounded-sm border border-[#262c36] bg-[#0a0b0d] px-1 py-px font-mono text-[9px] font-bold text-neutral-400"
+              className="shrink-0 rounded-sm border border-[#262c36] bg-[#0a0b0d] px-1 py-px font-mono text-xs font-bold text-neutral-400"
               aria-hidden="true"
             >
               {hotkey}

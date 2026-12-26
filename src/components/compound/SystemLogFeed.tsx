@@ -78,7 +78,7 @@ export const SystemLogFeed: React.FC<SystemLogFeedProps> = ({ logs, limit = 200,
         className="scrollbar-thin min-h-0 flex-1 overflow-y-auto"
       >
         {logs.length === 0 ? (
-          <p className="flex h-full min-h-[80px] items-center justify-center px-2 text-center text-[10px] uppercase tracking-[0.14em] text-neutral-600">
+          <p className="flex h-full min-h-[80px] items-center justify-center px-2 text-center text-xs uppercase tracking-[0.14em] text-neutral-600">
             No system events recorded
           </p>
         ) : (
@@ -90,7 +90,7 @@ export const SystemLogFeed: React.FC<SystemLogFeedProps> = ({ logs, limit = 200,
               return (
                 <li
                   key={entry.id}
-                  className={`flex items-start gap-2 px-2 py-1 text-[10px] leading-snug ${
+                  className={`flex items-start gap-2 px-2 py-1 text-xs leading-snug ${
                     isFlashing ? 'animate-exec-flash' : ''
                   }`}
                 >
@@ -107,7 +107,7 @@ export const SystemLogFeed: React.FC<SystemLogFeedProps> = ({ logs, limit = 200,
         )}
       </div>
 
-      <div className="flex shrink-0 items-center justify-between border-t border-[#262c36] px-2 py-1 text-[9px] uppercase tracking-[0.12em]">
+      <div className="flex shrink-0 items-center justify-between border-t border-[#262c36] px-2 py-1 text-xs uppercase tracking-[0.12em]">
         <span className="text-neutral-600">
           {visible.length} / {logs.length} events
         </span>

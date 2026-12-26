@@ -41,7 +41,7 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
   <button
     type={type}
     disabled={disabled}
-    className={`inline-flex min-h-[44px] min-w-[44px] select-none items-center justify-center gap-1.5 px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-inherit ${
+    className={`inline-flex min-h-[44px] min-w-[44px] select-none items-center justify-center gap-1.5 px-3 py-2 font-mono text-xs font-bold uppercase tracking-[0.1em] transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-inherit ${
       VARIANT_STYLES[variant]
     } ${fullWidth ? 'w-full' : ''} ${className}`}
     {...props}

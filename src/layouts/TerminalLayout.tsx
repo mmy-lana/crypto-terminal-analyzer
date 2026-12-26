@@ -32,10 +32,12 @@ export interface TerminalLayoutProps {
  * the volume cell in an implicit auto-sized track on every desktop row, so the
  * MCap header and the MCap figures no longer lined up.
  */
+// The symbol cell holds a sparkline plus the code, so it needs more than the
+// numeric columns: the old 56 px min clipped "BTC" to two characters on a phone.
 const buildWatchlistColumns = (showVolume: boolean): string =>
   showVolume
-    ? 'minmax(80px, 1.2fr) minmax(84px, 1fr) minmax(70px, 0.9fr) minmax(64px, 0.8fr) minmax(60px, 0.7fr)'
-    : 'minmax(80px, 1.2fr) minmax(84px, 1fr) minmax(70px, 0.9fr) minmax(60px, 0.7fr)';
+    ? 'minmax(96px, 1.4fr) minmax(80px, 1fr) minmax(64px, 0.8fr) minmax(56px, 0.7fr) minmax(56px, 0.7fr)'
+    : 'minmax(96px, 1.4fr) minmax(80px, 1fr) minmax(64px, 0.8fr) minmax(56px, 0.7fr)';
 
 /**
  * Market watch panel.
@@ -107,11 +109,11 @@ const WatchlistPanel: React.FC<{ showVolume: boolean }> = ({ showVolume }) => {
                     showLastPoint={false}
                     viewBoxWidth={40}
                     viewBoxHeight={14}
-                    className="!h-3.5 w-8 shrink-0"
+                    className="!h-3.5 w-6 shrink-0 sm:w-8"
                     label={`${asset.symbol} recent trend`}
                   />
                   <span
-                    className={`truncate text-[11px] font-bold ${isSelected ? 'text-cyan-500' : 'text-neutral-100'}`}
+                    className={`truncate text-xs font-bold ${isSelected ? 'text-cyan-500' : 'text-neutral-100'}`}
                   >
                     {asset.symbol}
                   </span>
@@ -119,27 +121,27 @@ const WatchlistPanel: React.FC<{ showVolume: boolean }> = ({ showVolume }) => {
               </TabularCell>
 
             <TabularCell align="right" striped={index % 2 === 1} active={isSelected}>
-              <span className="text-[11px] font-bold tabular-nums text-amber-500">
+              <span className="text-xs font-bold tabular-nums text-amber-500">
                 {formatCurrency(asset.currentPrice)}
               </span>
             </TabularCell>
 
             <TabularCell align="right" striped={index % 2 === 1} active={isSelected}>
-              <span className={`text-[11px] tabular-nums ${isUp ? 'text-emerald-500' : 'text-rose-500'}`}>
+              <span className={`text-xs tabular-nums ${isUp ? 'text-emerald-500' : 'text-rose-500'}`}>
                 {formatPercent(asset.change24h, 2)}
               </span>
             </TabularCell>
 
             {showVolume ? (
               <TabularCell align="right" striped={index % 2 === 1} active={isSelected}>
-                <span className="text-[10px] tabular-nums text-neutral-500">
+                <span className="text-xs tabular-nums text-neutral-500">
                   {formatCompactNumber(asset.volume24h, 1)}
                 </span>
               </TabularCell>
             ) : null}
 
             <TabularCell align="right" striped={index % 2 === 1} active={isSelected}>
-              <span className="text-[10px] tabular-nums text-neutral-500">
+              <span className="text-xs tabular-nums text-neutral-500">
                 {formatCompactNumber(asset.marketCap, 1)}
               </span>
             </TabularCell>
@@ -159,7 +161,7 @@ const AssetStrip: React.FC<{ className?: string }> = ({ className = '' }) => {
 
   if (selectedAsset === null) {
     return (
-      <div className={`border-b border-[#262c36] bg-[#181c24] px-2 py-2 text-[11px] text-neutral-500 ${className}`}>
+      <div className={`border-b border-[#262c36] bg-[#181c24] px-2 py-2 text-xs text-neutral-500 ${className}`}>
         No instrument selected.
       </div>
     );
@@ -179,12 +181,12 @@ const AssetStrip: React.FC<{ className?: string }> = ({ className = '' }) => {
         <span className="truncate text-[12px] font-bold text-neutral-100" translate="no">
           {selectedAsset.symbol}
         </span>
-        <span className="hidden truncate text-[10px] text-neutral-500 sm:inline">{selectedAsset.name}</span>
+        <span className="hidden truncate text-xs text-neutral-500 sm:inline">{selectedAsset.name}</span>
         <span className="ml-auto shrink-0 text-[15px] font-bold tabular-nums text-amber-500">
           {formatCurrency(selectedAsset.currentPrice)}
         </span>
         <span
-          className={`shrink-0 text-[11px] font-bold tabular-nums ${isUp ? 'text-emerald-500' : 'text-rose-500'}`}
+          className={`shrink-0 text-xs font-bold tabular-nums ${isUp ? 'text-emerald-500' : 'text-rose-500'}`}
         >
           {formatPercent(selectedAsset.change24h, 2)}
         </span>
@@ -192,8 +194,8 @@ const AssetStrip: React.FC<{ className?: string }> = ({ className = '' }) => {
       <dl className="grid grid-cols-2 gap-px bg-[#262c36] sm:grid-cols-4">
         {rows.map(([label, value]) => (
           <div key={label} className="bg-[#181c24] px-2 py-1">
-            <dt className="text-[9px] uppercase tracking-[0.12em] text-neutral-600">{label}</dt>
-            <dd className="text-[11px] tabular-nums text-neutral-300">{value}</dd>
+            <dt className="text-xs uppercase tracking-[0.12em] text-neutral-600">{label}</dt>
+            <dd className="text-xs tabular-nums text-neutral-300">{value}</dd>
           </div>
         ))}
       </dl>
@@ -289,7 +291,7 @@ export const TerminalLayout: React.FC<TerminalLayoutProps> = ({
       className="flex min-h-0 flex-col"
       bodyClassName="min-h-0 flex-1 overflow-hidden"
     >
-      <HoldingsTable showSparkline={!isMobile} className="h-full overflow-y-auto" />
+      <HoldingsTable className="h-full overflow-y-auto" />
     </TerminalPanel>
   );
   const logPanel = (
@@ -374,7 +376,7 @@ export const TerminalLayout: React.FC<TerminalLayoutProps> = ({
         {storageError !== null ? (
           <div
             role="alert"
-            className="flex items-center gap-2 border-b border-rose-500/50 bg-rose-500/15 px-2 py-1.5 text-[10px] text-rose-500"
+            className="flex items-center gap-2 border-b border-rose-500/50 bg-rose-500/15 px-2 py-1.5 text-xs text-rose-500"
           >
             <span className="shrink-0 font-bold tracking-[0.12em]">STORAGE</span>
             <span className="min-w-0 flex-1 break-words">{storageError}</span>
@@ -385,7 +387,7 @@ export const TerminalLayout: React.FC<TerminalLayoutProps> = ({
           <div
             role="status"
             aria-live="polite"
-            className={`flex items-center gap-2 border-b px-2 py-1.5 text-[10px] ${
+            className={`flex items-center gap-2 border-b px-2 py-1.5 text-xs ${
               notice.level === 'WARN'
                 ? 'border-rose-500/40 bg-rose-500/10 text-rose-500'
                 : notice.level === 'EXEC'
@@ -399,7 +401,7 @@ export const TerminalLayout: React.FC<TerminalLayoutProps> = ({
               type="button"
               onClick={dismissNotice}
               aria-label="Dismiss notification"
-              className="min-h-[24px] shrink-0 px-1 text-[11px] font-bold opacity-70 hover:opacity-100"
+              className="min-h-[24px] min-w-[24px] shrink-0 px-1 text-xs font-bold opacity-70 hover:opacity-100"
             >
               ✕
             </button>

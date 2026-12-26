@@ -78,7 +78,7 @@ export const TabularGrid: React.FC<TabularGridProps> = ({
   <div
     role={role}
     style={columns ? { gridTemplateColumns: columns } : undefined}
-    className={`grid min-w-[360px] font-mono text-[11px] tabular-nums ${className}`}
+    className={`grid min-w-[360px] font-mono text-xs tabular-nums ${className}`}
   >
     {children}
   </div>
@@ -153,7 +153,7 @@ export const TabularCell: React.FC<TabularCellProps> = ({
       role={header ? 'columnheader' : rowHeader ? 'rowheader' : 'cell'}
       title={title}
       style={colSpan ? { gridColumn: `span ${colSpan}` } : undefined}
-      className={`flex min-h-[34px] min-w-[70px] items-center px-2 py-1.5 ${ALIGN_CLASS[align]} ${
+      className={`flex min-h-[34px] min-w-0 items-center px-2 py-1.5 ${ALIGN_CLASS[align]} ${
         header ? 'sticky top-0 z-10 h-[30px] min-h-[30px] border-b border-[#262c36]' : ''
       } ${base} ${textTone} ${className}`}
     >

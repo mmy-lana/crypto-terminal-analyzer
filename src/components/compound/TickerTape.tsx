@@ -67,7 +67,7 @@ export const TickerTape: React.FC<TickerTapeProps> = ({ assets, watchlist, selec
 
   if (ordered.length === 0) {
     return (
-      <div className="flex h-11 shrink-0 items-center border-b border-[#262c36] bg-[#0a0b0d] px-3 text-[10px] uppercase tracking-[0.14em] text-neutral-600 sm:h-8">
+      <div className="flex h-11 shrink-0 items-center border-b border-[#262c36] bg-[#0a0b0d] px-3 text-xs uppercase tracking-[0.14em] text-neutral-600 sm:h-8">
         No instruments streaming
       </div>
     );
@@ -87,7 +87,7 @@ export const TickerTape: React.FC<TickerTapeProps> = ({ assets, watchlist, selec
           aria-hidden={keyPrefix === 'b' || undefined}
           // 44px tall on a phone, where a tap selects the instrument; the strip
           // is only dense from `sm` up, where the 32px row is deliberate.
-          className={`flex h-8 min-h-[44px] shrink-0 items-center gap-2 border-r border-[#262c36] px-3 text-[11px] transition-colors sm:min-h-0 ${
+          className={`flex h-8 min-h-[44px] shrink-0 items-center gap-2 border-r border-[#262c36] px-3 text-xs transition-colors sm:min-h-0 ${
             isSelected ? 'bg-amber-500/10' : 'hover:bg-[#181c24]'
           }`}
         >
@@ -98,7 +98,7 @@ export const TickerTape: React.FC<TickerTapeProps> = ({ assets, watchlist, selec
           <span className={`tabular-nums ${up ? 'text-emerald-500' : 'text-rose-500'}`}>
             {formatPercent(asset.change24h, 2, { signed: true })}
           </span>
-          <span className="hidden text-[10px] text-neutral-600 sm:inline">
+          <span className="hidden text-xs text-neutral-600 sm:inline">
             VOL {formatCompactNumber(asset.volume24h)}
           </span>
         </button>

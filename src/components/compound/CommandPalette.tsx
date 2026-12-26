@@ -281,8 +281,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         className="flex h-full w-full max-w-xl flex-col border border-amber-500/40 bg-[#12151a] shadow-2xl sm:h-auto"
       >
         <header className="flex h-9 shrink-0 items-center justify-between border-b border-[#262c36] bg-[#181c24] px-2">
-          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-amber-500">Command Palette</span>
-          <span className="text-[10px] text-neutral-500">
+          <span className="text-xs font-bold uppercase tracking-[0.16em] text-amber-500">Command Palette</span>
+          <span className="text-xs text-neutral-500">
             <kbd className="rounded-sm border border-[#262c36] bg-[#0a0b0d] px-1">ESC</kbd> to abort
           </span>
         </header>
@@ -318,7 +318,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
 
           {/* The parse result changes on every keystroke, so it is a live region:
               without one, a rejection is only ever a colour change. */}
-          <div id={feedbackId} role="status" aria-live="polite" className="min-h-[34px] text-[10px] leading-snug">
+          <div id={feedbackId} role="status" aria-live="polite" className="min-h-[34px] text-xs leading-snug">
             {submitError !== null ? (
               <span className="text-rose-500">{submitError}</span>
             ) : preview === null ? (
@@ -339,7 +339,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[9px] uppercase tracking-[0.12em] text-neutral-600">Examples</span>
+            <span className="text-xs uppercase tracking-[0.12em] text-neutral-600">Examples</span>
             {EXAMPLES.map((example) => (
               <button
                 key={example.command}
@@ -348,7 +348,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
                   setValue(example.command);
                   setSubmitError(null);
                 }}
-                className={`min-h-[28px] border bg-[#181c24] px-1.5 text-[10px] transition-colors ${
+                className={`min-h-[28px] border bg-[#181c24] px-1.5 text-xs transition-colors ${
                   example.destructive === true
                     ? 'border-rose-500/50 text-rose-500 hover:border-rose-500 hover:text-rose-400'
                     : 'border-[#262c36] text-neutral-400 hover:border-amber-500/50 hover:text-amber-500'

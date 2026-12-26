@@ -121,22 +121,22 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
         <header className="flex items-center gap-2 border border-rose-500/40 bg-rose-500/10 px-3 py-2">
           <span className="h-2 w-2 shrink-0 animate-pulse-slow rounded-full bg-rose-500" aria-hidden="true" />
           <h1 className="text-sm font-bold uppercase tracking-[0.2em] text-rose-500">System Crash</h1>
-          <span className="ml-auto text-[10px] text-neutral-500">{formatUtcDateTime(new Date().toISOString())}</span>
+          <span className="ml-auto text-xs text-neutral-500">{formatUtcDateTime(new Date().toISOString())}</span>
         </header>
 
         {/* The alert is scoped to the one sentence an operator can act on. The
             crash view as a whole is not a live region: wrapping the stack dump
             in role="alert" would dictate forty lines of minified frames into
             the speech queue, which delays the recovery buttons. */}
-        <p role="alert" className="text-[11px] leading-relaxed text-neutral-400">
+        <p role="alert" className="text-xs leading-relaxed text-neutral-400">
           The paper trading kernel halted while rendering a panel. Your persisted ledger was left untouched.
           Retry the render, or dump the fault and restart from a clean ledger.
         </p>
 
         <section className="flex min-h-0 flex-1 flex-col border border-[#262c36] bg-[#12151a]">
           <div className="flex items-center justify-between border-b border-[#262c36] bg-[#181c24] px-2 py-1">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-amber-500">Code Dump</span>
-            <span className="text-[10px] text-neutral-600">
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-amber-500">Code Dump</span>
+            <span className="text-xs text-neutral-600">
               {import.meta.env.DEV ? `${error.name}: ${error.message}` : this.state.errorRef}
             </span>
           </div>
@@ -153,7 +153,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
           <pre
             aria-hidden="true"
             data-incident-ref={import.meta.env.DEV ? undefined : this.state.errorRef}
-            className="scrollbar-thin min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words p-2 text-[10px] leading-relaxed text-rose-500"
+            className="scrollbar-thin min-h-0 flex-1 overflow-auto whitespace-pre-wrap break-words p-2 text-xs leading-relaxed text-rose-500"
           >
             {import.meta.env.DEV
               ? `${error.stack ?? `${error.name}: ${error.message}`}${
@@ -171,21 +171,21 @@ The diagnostic detail for this fault was withheld from this build. Quote the ref
           <button
             type="button"
             onClick={this.handleReset}
-            className="min-h-[44px] flex-1 border border-amber-500/50 bg-amber-500/10 px-3 text-[11px] font-bold uppercase tracking-[0.1em] text-amber-500 transition-colors hover:bg-amber-500/20 active:bg-amber-500/30"
+            className="min-h-[44px] flex-1 border border-amber-500/50 bg-amber-500/10 px-3 text-xs font-bold uppercase tracking-[0.1em] text-amber-500 transition-colors hover:bg-amber-500/20 active:bg-amber-500/30"
           >
             Retry Render
           </button>
           <button
             type="button"
             onClick={this.handleDump}
-            className="min-h-[44px] flex-1 border border-[#262c36] bg-[#181c24] px-3 text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-300 transition-colors hover:bg-[#222733] active:bg-[#0e1116]"
+            className="min-h-[44px] flex-1 border border-[#262c36] bg-[#181c24] px-3 text-xs font-bold uppercase tracking-[0.1em] text-neutral-300 transition-colors hover:bg-[#222733] active:bg-[#0e1116]"
           >
             Dump To Console
           </button>
           <button
             type="button"
             onClick={this.handleWipeAndReload}
-            className="min-h-[44px] flex-1 border border-rose-500/50 bg-rose-500/10 px-3 text-[11px] font-bold uppercase tracking-[0.1em] text-rose-500 transition-colors hover:bg-rose-500/20 active:bg-rose-500/30"
+            className="min-h-[44px] flex-1 border border-rose-500/50 bg-rose-500/10 px-3 text-xs font-bold uppercase tracking-[0.1em] text-rose-500 transition-colors hover:bg-rose-500/20 active:bg-rose-500/30"
           >
             Wipe Ledger &amp; Restart
           </button>

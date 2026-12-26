@@ -59,7 +59,7 @@ const TerminalBadgeImpl: React.FC<TerminalBadgeProps> = ({
 }) => (
   <span
     title={title}
-    className={`inline-flex max-w-[120px] shrink-0 items-center gap-1 truncate border px-1.5 py-px text-[9px] font-bold uppercase leading-[14px] tracking-[0.1em] ${
+    className={`inline-flex max-w-[120px] shrink-0 items-center gap-1 truncate border px-1.5 py-px text-xs font-bold uppercase leading-[14px] tracking-[0.1em] ${
       TONE_STYLES[tone]
     } ${muted ? 'opacity-50' : ''} ${className}`}
   >

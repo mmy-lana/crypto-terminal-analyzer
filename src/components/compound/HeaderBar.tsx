@@ -79,35 +79,41 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               document outline opens at h2 and has no name for the page. m-0 and
               the explicit size restore the span's box exactly, so the badge
               still measures the same to the pixel. */}
-          <h1 className="m-0 shrink-0 bg-amber-500 px-1.5 py-0.5 text-[11px] font-bold tracking-[0.18em] text-black">
-            TERMINAL // CRYPTO<span className="sr-only"> — paper trading terminal</span>
+          <h1 className="m-0 shrink-0 bg-amber-500 px-1.5 py-0.5 text-xs font-bold tracking-[0.18em] text-black">
+            TERMINAL // CRYPTO<span className="sr-only"> — simulated paper-trading terminal</span>
           </h1>
-          <span className="hidden shrink-0 items-center gap-1.5 text-[10px] text-neutral-500 sm:flex">
+          <span
+            className="shrink-0 border border-amber-500/60 px-1.5 py-0.5 text-xs font-bold uppercase tracking-[0.12em] text-amber-400"
+            title="Simulated market and balances. No real orders, money or accounts are involved."
+          >
+            Simulated
+          </span>
+          <span className="hidden shrink-0 items-center gap-1.5 text-xs text-neutral-500 sm:flex">
             <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-emerald-500" aria-hidden="true" />
             FEED CONNECTED
           </span>
         </div>
 
-        <div className="ml-auto flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+        <div className="ml-auto flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs">
           <span className="flex items-baseline gap-1.5">
-            <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-neutral-500">UTC</span>
+            <span className="text-xs font-bold uppercase tracking-[0.12em] text-neutral-500">UTC</span>
             <time className="font-bold tabular-nums text-neutral-100" dateTime={now}>
               {formatUtcClock(now)}
             </time>
           </span>
 
           <span className="flex items-baseline gap-1.5">
-            <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-neutral-500">CASH</span>
+            <span className="text-xs font-bold uppercase tracking-[0.12em] text-neutral-500">CASH</span>
             <span className="font-bold tabular-nums text-neutral-300">{formatCurrency(cashBalance)}</span>
           </span>
 
           <span className="flex items-baseline gap-1.5">
-            <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-neutral-500">EQUITY</span>
+            <span className="text-xs font-bold uppercase tracking-[0.12em] text-neutral-500">EQUITY</span>
             <span className="font-bold tabular-nums text-neutral-100">{formatCurrency(equity)}</span>
           </span>
 
           <span className="flex items-baseline gap-1.5">
-            <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-neutral-500">PnL</span>
+            <span className="text-xs font-bold uppercase tracking-[0.12em] text-neutral-500">PnL</span>
             <span className={`font-bold tabular-nums ${pnlTone}`}>
               {formatCurrency(unrealizedPnL)} ({formatPercent(unrealizedPnLPercent)})
             </span>
@@ -133,13 +139,13 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 disabled={!onTabShortcut}
                 aria-label={`${cue.label} — ${cue.hint}`}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-1.5 border px-2 text-[10px] font-bold uppercase tracking-[0.1em] transition-colors ${
+                className={`flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-1.5 border px-2 text-xs font-bold uppercase tracking-[0.1em] transition-colors ${
                   isActive
                     ? 'border-amber-500/70 bg-amber-500/15 text-amber-500'
                     : 'border-[#262c36] text-neutral-500 hover:bg-[#181c24] hover:text-neutral-300'
                 } disabled:cursor-default disabled:hover:bg-transparent`}
               >
-                <kbd className="rounded-sm bg-[#0a0b0d] px-1 text-[9px] text-amber-500/80">[{cue.key}]</kbd>
+                <kbd className="rounded-sm bg-[#0a0b0d] px-1 text-xs text-amber-500/80">[{cue.key}]</kbd>
                 <span className="hidden sm:inline">{cue.label}</span>
               </button>
             );
@@ -152,7 +158,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               type="button"
               onClick={onOpenGuide}
               aria-label="Beginner trading guide"
-              className="flex min-h-[44px] min-w-[44px] items-center gap-1.5 border border-cyan-500/40 bg-cyan-500/10 px-2 text-[10px] font-bold uppercase tracking-[0.1em] text-cyan-400 transition-colors hover:bg-cyan-500/20"
+              className="flex min-h-[44px] min-w-[44px] items-center gap-1.5 border border-cyan-500/40 bg-cyan-500/10 px-2 text-xs font-bold uppercase tracking-[0.1em] text-cyan-400 transition-colors hover:bg-cyan-500/20"
             >
               <span aria-hidden="true" className="font-bold text-cyan-300">
                 ?
@@ -169,7 +175,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               onClick={onToggleRetro}
               aria-pressed={retroEffect}
               aria-label={`Retro CRT scanlines, currently ${retroEffect ? 'on' : 'off'}`}
-              className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 border border-[#262c36] px-2 text-[10px] font-bold uppercase tracking-[0.1em] transition-colors ${
+              className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 border border-[#262c36] px-2 text-xs font-bold uppercase tracking-[0.1em] transition-colors ${
                 retroEffect ? 'bg-amber-500/15 text-amber-500' : 'text-neutral-500 hover:text-neutral-300'
               }`}
             >
@@ -183,9 +189,9 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               type="button"
               onClick={onOpenCommand}
               aria-label="Command palette"
-              className="flex min-h-[44px] min-w-[44px] items-center gap-1.5 border border-[#262c36] px-2 text-[10px] font-bold uppercase tracking-[0.1em] text-neutral-400 transition-colors hover:bg-[#181c24] hover:text-neutral-200"
+              className="flex min-h-[44px] min-w-[44px] items-center gap-1.5 border border-[#262c36] px-2 text-xs font-bold uppercase tracking-[0.1em] text-neutral-400 transition-colors hover:bg-[#181c24] hover:text-neutral-200"
             >
-              <kbd className="rounded-sm bg-[#0a0b0d] px-1 text-[9px] text-amber-500/80">[/]</kbd>
+              <kbd className="rounded-sm bg-[#0a0b0d] px-1 text-xs text-amber-500/80">[/]</kbd>
               <span className="hidden sm:inline">COMMAND</span>
             </button>
           ) : null}
@@ -215,7 +221,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                     ? 'Confirm wipe — erases the paper ledger and every transaction'
                     : 'Reset paper account — press twice to confirm the wipe'
                 }
-                className={`min-h-[44px] min-w-[44px] border px-2 text-[10px] font-bold uppercase tracking-[0.1em] transition-colors ${
+                className={`min-h-[44px] min-w-[44px] border px-2 text-xs font-bold uppercase tracking-[0.1em] transition-colors ${
                   resetArmed
                     ? 'border-rose-500 bg-rose-500/20 text-rose-500'
                     : 'border-[#262c36] text-neutral-500 hover:bg-[#181c24] hover:text-neutral-300'

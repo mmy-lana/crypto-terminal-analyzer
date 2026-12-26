@@ -178,7 +178,7 @@ export const BeginnerGuideModal: React.FC<BeginnerGuideModalProps> = ({ open, on
           {/* DOC-003: the guide teaches risk metrics ("good", "solid edge") to
               non-traders, so the educational/simulated-data disclaimer lives
               where the reader finishes the walkthrough. */}
-          <p className="px-1 pb-1.5 text-center text-[9px] text-neutral-500">
+          <p className="px-1 pb-1.5 text-center text-xs text-neutral-500">
             Simulated data. Educational only — not financial advice.
           </p>
           <button

@@ -73,7 +73,7 @@ const MetricCellImpl: React.FC<MetricCellProps> = ({
           term in a narrow two-column cell must yield to the trigger rather than
           push the row wider. */}
       <div className="flex items-center justify-between gap-1">
-        <span className={`min-w-0 truncate text-[9px] font-bold uppercase leading-tight tracking-[0.14em] ${TONE_LABEL[tone]}`}>
+        <span className={`min-w-0 truncate text-xs font-bold uppercase leading-tight tracking-[0.14em] ${TONE_LABEL[tone]}`}>
           {label}
         </span>
         {info ? <InfoTip term={label} explanation={info} align="right" /> : null}
@@ -82,7 +82,7 @@ const MetricCellImpl: React.FC<MetricCellProps> = ({
       <span className={`truncate text-sm font-bold leading-tight tabular-nums ${TONE_TEXT[tone]}`}>{value}</span>
 
       {secondary || deltaText ? (
-        <span className="flex min-w-0 items-baseline gap-1.5 text-[10px] leading-tight">
+        <span className="flex min-w-0 items-baseline gap-1.5 text-xs leading-tight">
           {/* `tabular-nums` because the secondary line carries counts — "12
               executions", "3W / 1L" — whose digits must not jitter per tick. */}
           {secondary ? <span className="truncate text-neutral-500 tabular-nums">{secondary}</span> : null}
